@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed — Trimghar{% endblock %}
+
+{% block content %}
+
+<section class="min-h-screen bg-ink flex items-center justify-center py-16 px-4">
+  <div class="max-w-lg w-full text-center">
+
+    <!-- Success Icon -->
+    <div class="relative inline-flex mb-8">
+      <div class="w-24 h-24 rounded-full bg-gold/10 border-2 border-gold/30 flex items-center justify-center animate-pulse-soft">
+        <svg class="w-12 h-12 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <div class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-gold flex items-center justify-center">
+        <span class="text-ink text-xs font-bold">✦</span>
+      </div>
+    </div>
+
+    <p class="text-gold text-xs font-sans font-medium tracking-widest uppercase mb-3">Booking Confirmed!</p>
+    <h1 class="font-display text-4xl font-bold text-cream mb-3">
+      You're All Set, {{ customer_name.split()[0] }}!
+    </h1>
+    <p class="text-ash/80 font-sans text-base leading-relaxed mb-10">
+      Your appointment has been booked successfully. We look forward to seeing you!
+    </p>
+
+    <!-- Booking Summary Card -->
+    <div class="bg-charcoal border border-ash/40 rounded-2xl p-6 text-left mb-8">
+      <div class="flex items-center gap-2 mb-5">
+        <span class="text-gold text-sm">✦</span>
+        <h3 class="font-display text-lg font-semibold text-cream">Booking Summary</h3>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex justify-between items-center">
+          <span class="text-ash/60 text-sm font-sans">Customer</span>
+          <span class="text-cream font-sans font-medium text-sm">{{ customer_name }}</span>
+        </div>
+        <div class="h-px bg-ash/20"></div>
+        <div class="flex justify-between items-center">
+          <span class="text-ash/60 text-sm font-sans">Barber</span>
+          <span class="text-cream font-sans font-medium text-sm">{{ barber['name'] }}</span>
+        </div>
+        <div class="h-px bg-ash/20"></div>
+        <div class="flex justify-between items-center">
+          <span class="text-ash/60 text-sm font-sans">Service</span>
+          <span class="text-cream font-sans font-medium text-sm">{{ service }}</span>
+        </div>
+        <div class="h-px bg-ash/20"></div>
+        <div class="flex justify-between items-center">
+          <span class="text-ash/60 text-sm font-sans">Time Slot</span>
+          <span class="text-gold font-sans font-semibold text-sm">{{ time_slot }}</span>
+        </div>
+        <div class="h-px bg-ash/20"></div>
+        <div class="flex justify-between items-center">
+          <span class="text-ash/60 text-sm font-sans">Status</span>
+          <span class="bg-yellow-900/40 text-yellow-400 text-xs font-sans font-semibold px-3 py-1 rounded-full border border-yellow-700/40">
+            Pending Confirmation
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Note -->
+    <div class="bg-gold/5 border border-gold/20 rounded-xl p-4 mb-8 text-left">
+      <p class="text-parchment/70 text-sm font-sans leading-relaxed">
+        <span class="text-gold font-medium">📞 What's next:</span> The barber will confirm your appointment via phone. Please arrive 5 minutes early. Bring this reference for your visit.
+      </p>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a href="{{ url_for('barbers') }}"
+         class="flex-1 py-3.5 border border-ash/50 text-cream font-sans font-medium rounded-xl hover:border-gold/50 hover:text-gold transition-all text-sm">
+        Browse More Barbers
+      </a>
+      <a href="{{ url_for('index') }}"
+         class="flex-1 py-3.5 bg-gold text-ink font-sans font-semibold rounded-xl hover:bg-goldt transition-all text-sm">
+        Back to Home
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

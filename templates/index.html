@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}Trimghar — Book Your Barber Instantly{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden bg-ink">
+  <!-- Background pattern -->
+  <div class="absolute inset-0 hero-pattern opacity-5"></div>
+  <!-- Gold gradient blob -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+  <div class="absolute bottom-0 left-0 w-72 h-72 bg-gold/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36">
+    <div class="max-w-3xl">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 bg-gold/10 border border-gold/30 rounded-full px-4 py-1.5 mb-8 fade-up">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+        <span class="text-gold text-xs font-sans font-medium tracking-widest uppercase">Kathmandu's Premier Booking</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="font-display text-5xl md:text-7xl font-black text-cream leading-[1.05] mb-6 fade-up delay-1">
+        Book Your<br/>
+        <span class="text-gold italic">Barber</span><br/>
+        Instantly.
+      </h1>
+
+      <!-- Sub -->
+      <p class="text-parchment/70 text-lg md:text-xl font-body leading-relaxed mb-10 max-w-xl fade-up delay-2">
+        Discover top barbers in your area, explore their craft, and secure your slot — all in under a minute.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4 fade-up delay-3">
+        <a href="{{ url_for('barbers') }}"
+           class="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 bg-gold text-ink font-sans font-semibold rounded-full hover:bg-goldt transition-all duration-200 hover:shadow-gold text-base">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+          Browse All Barbers
+        </a>
+        <a href="#featured"
+           class="inline-flex items-center justify-center gap-2 px-8 py-4 border border-ash/60 text-cream font-sans font-medium rounded-full hover:border-gold/60 hover:text-gold transition-all duration-200 text-base">
+          See Featured
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="flex gap-8 mt-14 pt-10 border-t border-ash/30 fade-up delay-4">
+        <div>
+          <p class="font-display text-3xl font-bold text-gold">{{ barbers|length }}+</p>
+          <p class="text-ash text-sm font-sans mt-1">Expert Barbers</p>
+        </div>
+        <div class="w-px bg-ash/30"></div>
+        <div>
+          <p class="font-display text-3xl font-bold text-gold">500+</p>
+          <p class="text-ash text-sm font-sans mt-1">Happy Clients</p>
+        </div>
+        <div class="w-px bg-ash/30"></div>
+        <div>
+          <p class="font-display text-3xl font-bold text-gold">4.9★</p>
+          <p class="text-ash text-sm font-sans mt-1">Avg Rating</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="bg-charcoal py-16 border-y border-ash/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+      {% for step in [
+        ('01', 'Discover', 'Browse our vetted barbers and explore their style portfolios.', '🔍'),
+        ('02', 'Choose', 'Pick your service, find an open time slot that works for you.', '📅'),
+        ('03', 'Show Up', 'Just arrive on time and enjoy a premium grooming experience.', '✂️'),
+      ] %}
+      <div class="step-card group">
+        <div class="text-4xl mb-3">{{ step[3] }}</div>
+        <div class="text-gold/40 font-display text-sm font-bold tracking-widest mb-2">{{ step[0] }}</div>
+        <h3 class="font-display text-xl font-semibold text-cream mb-2">{{ step[1] }}</h3>
+        <p class="text-ash/80 text-sm font-sans leading-relaxed">{{ step[2] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED BARBERS -->
+<section id="featured" class="py-20 bg-ink">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
+      <div>
+        <p class="text-gold text-xs font-sans font-medium tracking-widest uppercase mb-2">Hand-Picked Talent</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-cream">Featured Barbers</h2>
+      </div>
+      <a href="{{ url_for('barbers') }}" class="mt-4 md:mt-0 text-sm font-sans text-gold hover:text-goldt transition-colors flex items-center gap-1 group">
+        View All
+        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    {% if barbers %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for barber in barbers %}
+      <div class="barber-card group bg-charcoal border border-ash/40 rounded-2xl overflow-hidden hover:border-gold/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+        <!-- Image -->
+        <div class="relative overflow-hidden h-56">
+          <img src="{{ barber['image_url'] }}"
+               alt="{{ barber['name'] }}"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+               onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+          <div class="absolute bottom-3 left-3">
+            <span class="bg-gold/90 text-ink text-xs font-sans font-semibold px-2.5 py-1 rounded-full">
+              From {{ barber['price'] }}
+            </span>
+          </div>
+        </div>
+        <!-- Info -->
+        <div class="p-5">
+          <h3 class="font-display text-lg font-semibold text-cream mb-1">{{ barber['name'] }}</h3>
+          <p class="text-ash text-xs font-sans line-clamp-2 mb-4 leading-relaxed">
+            {{ barber['services'] }}
+          </p>
+          <a href="{{ url_for('barber_detail', barber_id=barber['id']) }}"
+             class="w-full block text-center py-2.5 border border-gold/50 text-gold text-sm font-sans font-medium rounded-xl hover:bg-gold hover:text-ink transition-all duration-200">
+            View Profile
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-16">
+      <p class="text-ash font-sans">No barbers yet. <a href="{{ url_for('add_barber') }}" class="text-gold hover:underline">Add one from Admin →</a></p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- BANNER CTA -->
+<section class="bg-charcoal border-y border-ash/40 py-16">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="bg-gradient-to-br from-smoke to-charcoal border border-gold/20 rounded-3xl p-10 md:p-14 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full blur-3xl"></div>
+      <span class="text-gold text-4xl mb-4 block">✦</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-cream mb-4">
+        Ready for Your Best Cut?
+      </h2>
+      <p class="text-parchment/60 font-sans mb-8 max-w-lg mx-auto">
+        Join hundreds of satisfied customers who book smarter, not harder.
+      </p>
+      <a href="{{ url_for('barbers') }}"
+         class="inline-flex items-center gap-2 bg-gold text-ink font-sans font-semibold px-10 py-4 rounded-full hover:bg-goldt transition-all duration-200 hover:shadow-gold">
+        Book Now — It's Free
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

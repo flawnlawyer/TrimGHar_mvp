@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ barber['name'] }} — Trimghar Admin{% endblock %}
+
+{% block content %}
+
+<section class="py-14 bg-ink min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs font-sans text-ash mb-8">
+      <a href="{{ url_for('admin') }}" class="hover:text-gold transition-colors">Admin</a>
+      <span>/</span>
+      <span class="text-cream">Edit Barber</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+      <!-- Form -->
+      <div class="lg:col-span-3">
+        <p class="text-gold text-xs font-sans font-medium tracking-widest uppercase mb-3">Admin Action</p>
+        <h1 class="font-display text-3xl md:text-4xl font-bold text-cream mb-2">Edit Barber</h1>
+        <p class="text-ash font-sans text-sm mb-8">Update the details for <span class="text-parchment font-medium">{{ barber['name'] }}</span>.</p>
+
+        <form action="{{ url_for('edit_barber', barber_id=barber['id']) }}" method="POST" class="space-y-5">
+
+          <!-- Name -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Full Name <span class="text-gold">*</span>
+            </label>
+            <input type="text"
+                   name="name"
+                   value="{{ barber['name'] }}"
+                   required
+                   class="w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all" />
+          </div>
+
+          <!-- Services -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Services <span class="text-gold">*</span>
+            </label>
+            <input type="text"
+                   name="services"
+                   value="{{ barber['services'] }}"
+                   required
+                   class="w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all" />
+            <p class="text-ash/50 text-xs font-sans mt-1.5">Comma-separated list of services</p>
+          </div>
+
+          <!-- Price -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Starting Price <span class="text-gold">*</span>
+            </label>
+            <input type="text"
+                   name="price"
+                   value="{{ barber['price'] }}"
+                   required
+                   class="w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all" />
+          </div>
+
+          <!-- Image URL -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Profile Image URL <span class="text-gold">*</span>
+            </label>
+            <input type="url"
+                   name="image_url"
+                   value="{{ barber['image_url'] }}"
+                   required
+                   id="image-url-input"
+                   oninput="previewImage(this.value)"
+                   class="w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all" />
+          </div>
+
+          <!-- Bio -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Bio / Description
+            </label>
+            <textarea name="bio"
+                      rows="3"
+                      class="w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all resize-none">{{ barber['bio'] }}</textarea>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex gap-3 pt-2">
+            <button type="submit"
+                    class="flex-1 bg-gold text-ink font-sans font-bold py-4 rounded-xl hover:bg-goldt transition-all duration-200 text-sm flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              Save Changes
+            </button>
+            <a href="{{ url_for('admin') }}"
+               class="px-6 py-4 border border-ash/50 text-cream font-sans font-medium rounded-xl hover:border-gold/50 hover:text-gold transition-all text-sm flex items-center">
+              Cancel
+            </a>
+          </div>
+
+        </form>
+
+        <!-- Danger Zone -->
+        <div class="mt-8 border border-red-900/40 rounded-xl p-5">
+          <h4 class="font-sans font-semibold text-red-400/80 text-sm mb-2">Danger Zone</h4>
+          <p class="text-ash/60 text-xs font-sans mb-4">Deleting this barber will permanently remove their profile and all associated bookings.</p>
+          <a href="{{ url_for('delete_barber', barber_id=barber['id']) }}"
+             onclick="return confirm('Permanently delete {{ barber['name'] }} and all their bookings?')"
+             class="inline-flex items-center gap-2 text-xs font-sans text-red-400/70 border border-red-900/40 px-4 py-2 rounded-lg hover:bg-red-900/20 hover:text-red-400 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+            Delete This Barber
+          </a>
+        </div>
+      </div>
+
+      <!-- Preview Panel -->
+      <div class="lg:col-span-2 space-y-5">
+
+        <!-- Image Preview -->
+        <div>
+          <p class="text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-3">Current Image</p>
+          <div class="bg-charcoal border border-ash/40 rounded-2xl overflow-hidden h-52">
+            <img id="preview-img"
+                 src="{{ barber['image_url'] }}"
+                 alt="{{ barber['name'] }}"
+                 class="w-full h-full object-cover"
+                 onerror="showPlaceholder()" />
+            <div id="preview-placeholder" class="hidden h-full flex items-center justify-center">
+              <div class="text-center">
+                <p class="text-4xl mb-2">🖼</p>
+                <p class="text-ash text-xs font-sans">Invalid image URL</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Current stats -->
+        <div class="bg-charcoal border border-ash/40 rounded-2xl p-5">
+          <h4 class="font-display text-base font-semibold text-cream mb-4">Barber Stats</h4>
+          <div class="space-y-3 text-sm font-sans">
+            <div class="flex justify-between">
+              <span class="text-ash/60">Barber ID</span>
+              <span class="text-cream font-mono">#{{ barber['id'] }}</span>
+            </div>
+            <div class="h-px bg-ash/20"></div>
+            <div class="flex justify-between">
+              <span class="text-ash/60">Current Price</span>
+              <span class="text-gold">{{ barber['price'] }}</span>
+            </div>
+            <div class="h-px bg-ash/20"></div>
+            <div class="flex justify-between">
+              <span class="text-ash/60">Services Count</span>
+              <span class="text-cream">{{ barber['services'].split(',')|length }}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function previewImage(url) {
+    const img = document.getElementById('preview-img');
+    const placeholder = document.getElementById('preview-placeholder');
+    if (url) {
+      img.src = url;
+      img.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+    } else {
+      showPlaceholder();
+    }
+  }
+  function showPlaceholder() {
+    document.getElementById('preview-img').classList.add('hidden');
+    document.getElementById('preview-placeholder').classList.remove('hidden');
+  }
+</script>
+
+{% endblock %}

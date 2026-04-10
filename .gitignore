@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+venv/
+env/
+.env/
+.venv/
+
+# Database — Render uses ephemeral disk; keep local DB out of git
+# (Render will auto-create it fresh on startup via init_db())
+# Uncomment the line below if you want a fresh DB on every deploy:
+# database.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Env vars (never commit secrets)
+.env

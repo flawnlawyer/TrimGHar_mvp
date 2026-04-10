@@ -1,0 +1,140 @@
+/* ─── TRIMGHAR CUSTOM STYLES ──────────────────────────────── */
+
+/* Hero background pattern */
+.hero-pattern {
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201, 168, 76, 0.03) 40px,
+      rgba(201, 168, 76, 0.03) 80px
+    );
+}
+
+/* Navigation link hover */
+.nav-link {
+  color: #9a9a9a;
+  transition: color 0.2s ease;
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #c9a84c;
+  transition: width 0.25s ease;
+}
+.nav-link:hover {
+  color: #f5f0e8;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Gold shadow */
+.hover\:shadow-gold:hover {
+  box-shadow: 0 8px 30px rgba(201, 168, 76, 0.25);
+}
+
+/* Step card */
+.step-card {
+  padding: 2rem;
+  border-radius: 1rem;
+  transition: background-color 0.2s;
+}
+.step-card:hover {
+  background: rgba(42, 42, 42, 0.5);
+}
+
+/* Fade up animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease forwards;
+}
+.delay-1 { animation-delay: 0.1s; opacity: 0; }
+.delay-2 { animation-delay: 0.2s; opacity: 0; }
+.delay-3 { animation-delay: 0.3s; opacity: 0; }
+.delay-4 { animation-delay: 0.45s; opacity: 0; }
+
+/* Pulse animation for confirmation */
+@keyframes pulseSoft {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.2); }
+  50% { box-shadow: 0 0 0 20px rgba(201, 168, 76, 0); }
+}
+.animate-pulse-soft {
+  animation: pulseSoft 2.5s ease-in-out infinite;
+}
+
+/* Form input focus styling */
+.form-input:focus {
+  background-color: #222222;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d3d3d;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a84c;
+}
+
+/* Select dark styling */
+select option {
+  background-color: #1a1a1a;
+  color: #f5f0e8;
+}
+
+/* Line clamp */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Smooth transitions */
+* {
+  scroll-behavior: smooth;
+}
+
+/* Card hover glow */
+.barber-card:hover {
+  box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.2), 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Button press effect */
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Time slot radio — ensure visibility */
+input[type="radio"].sr-only:focus + div {
+  outline: 2px solid #c9a84c;
+  outline-offset: 2px;
+}
+
+/* Admin table row hover */
+tbody tr:hover td {
+  color: #f5f0e8;
+}

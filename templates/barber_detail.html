@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}{{ barber['name'] }} — Trimghar{% endblock %}
+
+{% block content %}
+
+<!-- PROFILE HERO -->
+<section class="bg-charcoal border-b border-ash/40 py-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs font-sans text-ash mb-8">
+      <a href="{{ url_for('index') }}" class="hover:text-gold transition-colors">Home</a>
+      <span>/</span>
+      <a href="{{ url_for('barbers') }}" class="hover:text-gold transition-colors">Barbers</a>
+      <span>/</span>
+      <span class="text-cream">{{ barber['name'] }}</span>
+    </nav>
+
+    <div class="flex flex-col md:flex-row gap-10 items-start">
+
+      <!-- Photo -->
+      <div class="flex-shrink-0">
+        <div class="relative w-48 h-48 md:w-64 md:h-64 rounded-2xl overflow-hidden border-2 border-gold/30 shadow-2xl">
+          <img src="{{ barber['image_url'] }}"
+               alt="{{ barber['name'] }}"
+               class="w-full h-full object-cover"
+               onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face'" />
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="flex-1">
+        <div class="flex items-start justify-between flex-wrap gap-4">
+          <div>
+            <p class="text-gold text-xs font-sans font-medium tracking-widest uppercase mb-2">Barber Profile</p>
+            <h1 class="font-display text-4xl md:text-5xl font-bold text-cream mb-2">{{ barber['name'] }}</h1>
+            <div class="flex items-center gap-1 mb-4">
+              {% for _ in range(5) %}
+              <span class="text-gold text-sm">★</span>
+              {% endfor %}
+              <span class="text-ash text-sm font-sans ml-2">(Verified Barber)</span>
+            </div>
+          </div>
+          <!-- Price badge -->
+          <div class="bg-smoke border border-gold/30 rounded-xl px-6 py-4 text-center">
+            <p class="text-ash text-xs font-sans mb-1">Starting From</p>
+            <p class="font-display text-2xl font-bold text-gold">{{ barber['price'] }}</p>
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <p class="text-parchment/70 font-body text-base leading-relaxed mb-6 max-w-xl">
+          {{ barber['bio'] }}
+        </p>
+
+        <!-- CTA -->
+        <a href="{{ url_for('book', barber_id=barber['id']) }}"
+           class="inline-flex items-center gap-2 bg-gold text-ink font-sans font-semibold px-8 py-4 rounded-full hover:bg-goldt transition-all duration-200 hover:shadow-gold text-base">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          Book Appointment
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="py-14 bg-ink">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+      <!-- Services List -->
+      <div class="lg:col-span-2">
+        <h2 class="font-display text-2xl font-bold text-cream mb-6 flex items-center gap-2">
+          <span class="text-gold">✦</span> Services Offered
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {% for service in services_list %}
+          <div class="bg-charcoal border border-ash/40 rounded-xl p-4 flex items-center gap-3 hover:border-gold/30 transition-colors group">
+            <div class="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/20 transition-colors">
+              <span class="text-gold text-sm">✂</span>
+            </div>
+            <div>
+              <p class="text-cream font-sans font-medium text-sm">{{ service }}</p>
+              <p class="text-ash text-xs font-sans mt-0.5">Professional grade</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Booking Card -->
+      <div class="lg:col-span-1">
+        <div class="bg-charcoal border border-gold/20 rounded-2xl p-7 sticky top-24">
+          <h3 class="font-display text-xl font-semibold text-cream mb-2">Ready to Book?</h3>
+          <p class="text-ash text-sm font-sans mb-6 leading-relaxed">
+            Secure your slot with {{ barber['name'] }}. Quick, easy, and free to book.
+          </p>
+
+          <!-- Details summary -->
+          <div class="space-y-3 mb-6 text-sm font-sans">
+            <div class="flex justify-between text-ash">
+              <span>Starting Price</span>
+              <span class="text-gold font-medium">{{ barber['price'] }}</span>
+            </div>
+            <div class="h-px bg-ash/20"></div>
+            <div class="flex justify-between text-ash">
+              <span>Services</span>
+              <span class="text-cream">{{ services_list|length }} available</span>
+            </div>
+            <div class="h-px bg-ash/20"></div>
+            <div class="flex justify-between text-ash">
+              <span>Availability</span>
+              <span class="text-green-400">Open Today</span>
+            </div>
+          </div>
+
+          <a href="{{ url_for('book', barber_id=barber['id']) }}"
+             class="w-full block text-center bg-gold text-ink font-sans font-semibold py-3.5 rounded-xl hover:bg-goldt transition-all duration-200">
+            Book Appointment →
+          </a>
+          <a href="{{ url_for('barbers') }}"
+             class="w-full block text-center text-ash font-sans text-sm mt-3 hover:text-gold transition-colors">
+            ← Back to All Barbers
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

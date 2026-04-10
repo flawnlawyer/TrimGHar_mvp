@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}Add Barber — Trimghar Admin{% endblock %}
+
+{% block content %}
+
+<section class="py-14 bg-ink min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs font-sans text-ash mb-8">
+      <a href="{{ url_for('admin') }}" class="hover:text-gold transition-colors">Admin</a>
+      <span>/</span>
+      <span class="text-cream">Add Barber</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+      <!-- Form -->
+      <div class="lg:col-span-3">
+        <p class="text-gold text-xs font-sans font-medium tracking-widest uppercase mb-3">Admin Action</p>
+        <h1 class="font-display text-3xl md:text-4xl font-bold text-cream mb-2">Add New Barber</h1>
+        <p class="text-ash font-sans text-sm mb-8">Fill in the details below to onboard a new barber to the platform.</p>
+
+        <form action="{{ url_for('add_barber') }}" method="POST" class="space-y-5">
+
+          <!-- Name -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Full Name <span class="text-gold">*</span>
+            </label>
+            <input type="text"
+                   name="name"
+                   placeholder="e.g. Rohan Sharma"
+                   required
+                   class="w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all" />
+          </div>
+
+          <!-- Services -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Services <span class="text-gold">*</span>
+            </label>
+            <input type="text"
+                   name="services"
+                   placeholder="e.g. Classic Cut, Fade, Beard Trim, Hot Towel Shave"
+                   required
+                   class="w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all" />
+            <p class="text-ash/50 text-xs font-sans mt-1.5">Separate multiple services with commas</p>
+          </div>
+
+          <!-- Price -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Starting Price <span class="text-gold">*</span>
+            </label>
+            <div class="relative">
+              <input type="text"
+                     name="price"
+                     placeholder="e.g. Rs. 350"
+                     required
+                     class="w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all" />
+            </div>
+          </div>
+
+          <!-- Image URL -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Profile Image URL <span class="text-gold">*</span>
+            </label>
+            <input type="url"
+                   name="image_url"
+                   placeholder="https://images.unsplash.com/…"
+                   required
+                   id="image-url-input"
+                   oninput="previewImage(this.value)"
+                   class="w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all" />
+            <p class="text-ash/50 text-xs font-sans mt-1.5">Paste a direct image URL (Unsplash works well)</p>
+          </div>
+
+          <!-- Bio -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Bio / Description <span class="text-ash/40">(optional)</span>
+            </label>
+            <textarea name="bio"
+                      rows="3"
+                      placeholder="Brief description about this barber's style and experience…"
+                      class="w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all resize-none"></textarea>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex gap-3 pt-2">
+            <button type="submit"
+                    class="flex-1 bg-gold text-ink font-sans font-bold py-4 rounded-xl hover:bg-goldt transition-all duration-200 text-sm flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+              </svg>
+              Add Barber
+            </button>
+            <a href="{{ url_for('admin') }}"
+               class="px-6 py-4 border border-ash/50 text-cream font-sans font-medium rounded-xl hover:border-gold/50 hover:text-gold transition-all text-sm">
+              Cancel
+            </a>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Preview + Tips -->
+      <div class="lg:col-span-2 space-y-5">
+
+        <!-- Image Preview -->
+        <div>
+          <p class="text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-3">Image Preview</p>
+          <div class="bg-charcoal border border-ash/40 rounded-2xl overflow-hidden h-52 flex items-center justify-center" id="preview-container">
+            <img id="preview-img" src="" alt="Preview" class="w-full h-full object-cover hidden" onerror="showPlaceholder()" />
+            <div id="preview-placeholder" class="text-center">
+              <p class="text-4xl mb-2">🖼</p>
+              <p class="text-ash text-xs font-sans">Image preview will appear here</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="bg-charcoal border border-ash/40 rounded-2xl p-5">
+          <h4 class="font-display text-base font-semibold text-cream mb-4 flex items-center gap-2">
+            <span class="text-gold">💡</span> Quick Tips
+          </h4>
+          <ul class="space-y-2 text-xs font-sans text-ash/80 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-gold/60 mt-0.5">→</span>
+              Use Unsplash for free, high-quality images
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-gold/60 mt-0.5">→</span>
+              List services in order of popularity
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-gold/60 mt-0.5">→</span>
+              Set price as the starting / minimum rate
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-gold/60 mt-0.5">→</span>
+              A good bio builds trust with customers
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sample Image URLs -->
+        <div class="bg-gold/5 border border-gold/20 rounded-xl p-4">
+          <p class="text-gold text-xs font-sans font-medium mb-2">Sample Image URL:</p>
+          <code class="text-ash/70 text-xs break-all leading-relaxed">
+            https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400&h=400&fit=crop
+          </code>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function previewImage(url) {
+    const img = document.getElementById('preview-img');
+    const placeholder = document.getElementById('preview-placeholder');
+    if (url) {
+      img.src = url;
+      img.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+    } else {
+      showPlaceholder();
+    }
+  }
+  function showPlaceholder() {
+    document.getElementById('preview-img').classList.add('hidden');
+    document.getElementById('preview-placeholder').classList.remove('hidden');
+  }
+</script>
+
+{% endblock %}

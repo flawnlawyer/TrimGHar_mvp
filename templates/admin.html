@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Trimghar{% endblock %}
+
+{% block content %}
+
+<!-- ADMIN HEADER -->
+<section class="bg-charcoal border-b border-ash/40 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          <span class="text-green-400 text-xs font-sans font-medium uppercase tracking-wider">Admin Panel</span>
+        </div>
+        <h1 class="font-display text-3xl md:text-4xl font-bold text-cream">Dashboard</h1>
+      </div>
+      <a href="{{ url_for('add_barber') }}"
+         class="inline-flex items-center gap-2 bg-gold text-ink font-sans font-semibold px-6 py-3 rounded-full hover:bg-goldt transition-all text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        Add New Barber
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="bg-ink py-8 border-b border-ash/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-3 gap-4">
+      <div class="bg-charcoal border border-ash/40 rounded-xl p-5 text-center">
+        <p class="font-display text-3xl font-bold text-gold">{{ total_barbers }}</p>
+        <p class="text-ash text-xs font-sans mt-1 uppercase tracking-wider">Barbers</p>
+      </div>
+      <div class="bg-charcoal border border-ash/40 rounded-xl p-5 text-center">
+        <p class="font-display text-3xl font-bold text-gold">{{ total_bookings }}</p>
+        <p class="text-ash text-xs font-sans mt-1 uppercase tracking-wider">Total Bookings</p>
+      </div>
+      <div class="bg-charcoal border border-ash/40 rounded-xl p-5 text-center">
+        <p class="font-display text-3xl font-bold text-yellow-400">{{ pending }}</p>
+        <p class="text-ash text-xs font-sans mt-1 uppercase tracking-wider">Pending</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKINGS TABLE -->
+<section class="py-10 bg-ink">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <h2 class="font-display text-2xl font-bold text-cream mb-6 flex items-center gap-2">
+      <span class="text-gold">✦</span> All Bookings
+    </h2>
+
+    {% if bookings %}
+    <!-- Desktop Table -->
+    <div class="hidden md:block overflow-hidden rounded-2xl border border-ash/40">
+      <table class="w-full text-sm font-sans">
+        <thead>
+          <tr class="bg-smoke text-ash/60 text-xs uppercase tracking-wider">
+            <th class="text-left px-5 py-4">Customer</th>
+            <th class="text-left px-5 py-4">Phone</th>
+            <th class="text-left px-5 py-4">Barber</th>
+            <th class="text-left px-5 py-4">Service</th>
+            <th class="text-left px-5 py-4">Time Slot</th>
+            <th class="text-left px-5 py-4">Status</th>
+            <th class="text-left px-5 py-4">Action</th>
+            <th class="px-5 py-4"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-ash/20">
+          {% for booking in bookings %}
+          <tr class="bg-charcoal hover:bg-smoke/50 transition-colors group">
+            <td class="px-5 py-4 text-cream font-medium">{{ booking['customer_name'] }}</td>
+            <td class="px-5 py-4 text-ash">{{ booking['phone'] }}</td>
+            <td class="px-5 py-4 text-parchment">{{ booking['barber_name'] }}</td>
+            <td class="px-5 py-4 text-ash">{{ booking['service'] }}</td>
+            <td class="px-5 py-4">
+              <span class="text-gold font-medium">{{ booking['time_slot'] }}</span>
+            </td>
+            <td class="px-5 py-4">
+              {% if booking['status'] == 'confirmed' %}
+                <span class="bg-green-900/40 text-green-400 text-xs px-2.5 py-1 rounded-full border border-green-700/40">Confirmed</span>
+              {% elif booking['status'] == 'cancelled' %}
+                <span class="bg-red-900/40 text-red-400 text-xs px-2.5 py-1 rounded-full border border-red-700/40">Cancelled</span>
+              {% else %}
+                <span class="bg-yellow-900/40 text-yellow-400 text-xs px-2.5 py-1 rounded-full border border-yellow-700/40">Pending</span>
+              {% endif %}
+            </td>
+            <td class="px-5 py-4">
+              <form action="{{ url_for('update_status', booking_id=booking['id']) }}" method="POST" class="flex items-center gap-2">
+                <select name="status"
+                        class="bg-smoke border border-ash/40 text-cream text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-gold/50 cursor-pointer">
+                  <option value="pending"   {% if booking['status'] == 'pending' %}selected{% endif %}>Pending</option>
+                  <option value="confirmed" {% if booking['status'] == 'confirmed' %}selected{% endif %}>Confirmed</option>
+                  <option value="cancelled" {% if booking['status'] == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+                <button type="submit" class="text-xs text-gold hover:text-goldt transition-colors font-medium whitespace-nowrap">Save</button>
+              </form>
+            </td>
+            <td class="px-5 py-4">
+              <a href="{{ url_for('delete_booking', booking_id=booking['id']) }}"
+                 onclick="return confirm('Remove this booking for {{ booking['customer_name'] }}?')"
+                 class="text-red-400/50 hover:text-red-400 transition-colors text-sm" title="Delete booking">
+                ✕
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Cards -->
+    <div class="md:hidden space-y-4">
+      {% for booking in bookings %}
+      <div class="bg-charcoal border border-ash/40 rounded-xl p-4">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-cream font-medium font-sans">{{ booking['customer_name'] }}</p>
+            <p class="text-ash text-xs font-sans">{{ booking['phone'] }}</p>
+          </div>
+          {% if booking['status'] == 'confirmed' %}
+            <span class="bg-green-900/40 text-green-400 text-xs px-2.5 py-1 rounded-full border border-green-700/40">Confirmed</span>
+          {% elif booking['status'] == 'cancelled' %}
+            <span class="bg-red-900/40 text-red-400 text-xs px-2.5 py-1 rounded-full border border-red-700/40">Cancelled</span>
+          {% else %}
+            <span class="bg-yellow-900/40 text-yellow-400 text-xs px-2.5 py-1 rounded-full border border-yellow-700/40">Pending</span>
+          {% endif %}
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs font-sans mb-3">
+          <div>
+            <p class="text-ash/60">Barber</p>
+            <p class="text-parchment">{{ booking['barber_name'] }}</p>
+          </div>
+          <div>
+            <p class="text-ash/60">Service</p>
+            <p class="text-cream">{{ booking['service'] }}</p>
+          </div>
+          <div>
+            <p class="text-ash/60">Time</p>
+            <p class="text-gold font-medium">{{ booking['time_slot'] }}</p>
+          </div>
+        </div>
+        <form action="{{ url_for('update_status', booking_id=booking['id']) }}" method="POST" class="flex gap-2">
+          <select name="status" class="flex-1 bg-smoke border border-ash/40 text-cream text-xs rounded-lg px-2 py-2 focus:outline-none">
+            <option value="pending" {% if booking['status'] == 'pending' %}selected{% endif %}>Pending</option>
+            <option value="confirmed" {% if booking['status'] == 'confirmed' %}selected{% endif %}>Confirmed</option>
+            <option value="cancelled" {% if booking['status'] == 'cancelled' %}selected{% endif %}>Cancelled</option>
+          </select>
+          <button type="submit" class="bg-gold/20 border border-gold/30 text-gold text-xs px-3 py-2 rounded-lg hover:bg-gold/30 transition-colors">Update</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="text-center py-16 bg-charcoal border border-ash/40 rounded-2xl">
+      <p class="text-5xl mb-4">📋</p>
+      <h3 class="font-display text-xl text-cream mb-2">No bookings yet</h3>
+      <p class="text-ash font-sans text-sm">Bookings will appear here once customers start booking.</p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- MANAGE BARBERS QUICK VIEW -->
+<section class="pb-16 bg-ink">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="font-display text-2xl font-bold text-cream flex items-center gap-2">
+        <span class="text-gold">✦</span> Manage Barbers
+      </h2>
+      <a href="{{ url_for('add_barber') }}"
+         class="inline-flex items-center gap-1.5 text-sm font-sans text-gold border border-gold/30 px-4 py-2 rounded-full hover:bg-gold/10 transition-all">
+        + Add New Barber
+      </a>
+    </div>
+
+    {% if barber_list %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      {% for b in barber_list %}
+      <div class="bg-charcoal border border-ash/40 rounded-xl overflow-hidden hover:border-ash/60 transition-colors group">
+        <div class="h-36 overflow-hidden">
+          <img src="{{ b['image_url'] }}" alt="{{ b['name'] }}"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+               onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop'" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-display text-base font-semibold text-cream mb-0.5">{{ b['name'] }}</h3>
+          <p class="text-gold text-xs font-sans mb-3">{{ b['price'] }}</p>
+          <div class="flex gap-1.5">
+            <a href="{{ url_for('barber_detail', barber_id=b['id']) }}"
+               class="flex-1 text-center text-xs font-sans py-2 border border-ash/40 text-ash rounded-lg hover:text-gold hover:border-gold/30 transition-all">
+              View
+            </a>
+            <a href="{{ url_for('edit_barber', barber_id=b['id']) }}"
+               class="flex-1 text-center text-xs font-sans py-2 border border-gold/30 text-gold/70 rounded-lg hover:bg-gold/10 hover:text-gold transition-all">
+              Edit
+            </a>
+            <a href="{{ url_for('delete_barber', barber_id=b['id']) }}"
+               onclick="return confirm('Delete {{ b['name'] }}? This will also remove their bookings.')"
+               class="px-2.5 text-center text-xs font-sans py-2 border border-red-900/50 text-red-400/60 rounded-lg hover:bg-red-900/20 hover:text-red-400 transition-all">
+              ✕
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="bg-charcoal border border-ash/40 rounded-2xl p-8 text-center">
+      <p class="text-ash font-sans text-sm mb-3">No barbers added yet.</p>
+      <a href="{{ url_for('add_barber') }}" class="text-gold hover:text-goldt text-sm font-sans transition-colors">Add your first barber →</a>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

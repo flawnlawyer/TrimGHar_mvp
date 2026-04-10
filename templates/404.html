@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ error_code|default(404) }} — Trimghar{% endblock %}
+
+{% block content %}
+
+<section class="min-h-screen bg-ink flex items-center justify-center px-4 py-20">
+  <div class="max-w-lg w-full text-center">
+
+    <!-- Decorative scissors -->
+    <div class="relative inline-block mb-8">
+      <div class="w-32 h-32 rounded-full border-2 border-ash/30 flex items-center justify-center mx-auto">
+        <span class="text-5xl" style="filter: grayscale(0.3);">✂️</span>
+      </div>
+      <!-- Orbiting dot -->
+      <div class="absolute inset-0 animate-spin" style="animation-duration: 8s;">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-gold/60"></div>
+      </div>
+    </div>
+
+    <!-- Error code -->
+    <div class="relative mb-4">
+      <p class="font-display text-9xl font-black text-ash/10 select-none leading-none">
+        {{ error_code|default(404) }}
+      </p>
+      <p class="font-display text-2xl font-bold text-cream absolute inset-0 flex items-center justify-center">
+        {% if error_code == 500 %}
+          Server Error
+        {% else %}
+          Page Not Found
+        {% endif %}
+      </p>
+    </div>
+
+    <p class="text-ash/70 font-sans text-base leading-relaxed mb-10 max-w-sm mx-auto">
+      {% if error_msg %}
+        {{ error_msg }}
+      {% else %}
+        Looks like this page got a trim — or maybe it never existed. Let's get you back on track.
+      {% endif %}
+    </p>
+
+    <!-- Actions -->
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="{{ url_for('index') }}"
+         class="inline-flex items-center justify-center gap-2 bg-gold text-ink font-sans font-semibold px-8 py-3.5 rounded-full hover:bg-goldt transition-all duration-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        Go Home
+      </a>
+      <a href="{{ url_for('barbers') }}"
+         class="inline-flex items-center justify-center gap-2 border border-ash/50 text-cream font-sans font-medium px-8 py-3.5 rounded-full hover:border-gold/50 hover:text-gold transition-all duration-200">
+        Browse Barbers
+      </a>
+    </div>
+
+    <!-- Subtle divider -->
+    <div class="flex items-center gap-4 mt-14 max-w-xs mx-auto">
+      <div class="flex-1 h-px bg-ash/20"></div>
+      <span class="text-gold text-xs">✦</span>
+      <div class="flex-1 h-px bg-ash/20"></div>
+    </div>
+    <p class="text-ash/40 text-xs font-sans mt-4">Trimghar — Premium Barber Booking</p>
+
+  </div>
+</section>
+
+{% endblock %}

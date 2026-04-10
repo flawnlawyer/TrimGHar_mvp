@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Book with {{ barber['name'] }} — Trimghar{% endblock %}
+
+{% block content %}
+
+<section class="py-14 bg-ink min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs font-sans text-ash mb-8">
+      <a href="{{ url_for('index') }}" class="hover:text-gold transition-colors">Home</a>
+      <span>/</span>
+      <a href="{{ url_for('barbers') }}" class="hover:text-gold transition-colors">Barbers</a>
+      <span>/</span>
+      <a href="{{ url_for('barber_detail', barber_id=barber['id']) }}" class="hover:text-gold transition-colors">{{ barber['name'] }}</a>
+      <span>/</span>
+      <span class="text-cream">Book</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+      <!-- Booking Form -->
+      <div class="lg:col-span-3">
+        <p class="text-gold text-xs font-sans font-medium tracking-widest uppercase mb-3">Secure Your Slot</p>
+        <h1 class="font-display text-3xl md:text-4xl font-bold text-cream mb-8">
+          Book Appointment
+        </h1>
+
+        <form action="{{ url_for('submit_booking') }}" method="POST" class="space-y-5">
+          <input type="hidden" name="barber_id" value="{{ barber['id'] }}" />
+
+          <!-- Customer Name -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Your Full Name <span class="text-gold">*</span>
+            </label>
+            <input type="text"
+                   name="customer_name"
+                   placeholder="e.g. Aarav Shrestha"
+                   required
+                   class="form-input w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all" />
+          </div>
+
+          <!-- Phone -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Phone Number <span class="text-gold">*</span>
+            </label>
+            <input type="tel"
+                   name="phone"
+                   placeholder="e.g. 98XXXXXXXX"
+                   required
+                   class="form-input w-full bg-charcoal border border-ash/50 text-cream placeholder-ash/40 rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all" />
+          </div>
+
+          <!-- Service -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Choose Service <span class="text-gold">*</span>
+            </label>
+            <div class="relative">
+              <select name="service"
+                      required
+                      class="form-input w-full bg-charcoal border border-ash/50 text-cream rounded-xl px-4 py-3.5 font-sans text-sm focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all appearance-none cursor-pointer">
+                <option value="" disabled selected class="text-ash">Select a service…</option>
+                {% for service in services_list %}
+                <option value="{{ service }}" class="bg-charcoal text-cream">{{ service }}</option>
+                {% endfor %}
+              </select>
+              <div class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2">
+                <svg class="w-4 h-4 text-ash" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Time Slot -->
+          <div>
+            <label class="block text-xs font-sans font-medium text-ash/80 uppercase tracking-wider mb-2">
+              Preferred Time Slot <span class="text-gold">*</span>
+            </label>
+            <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+              {% for slot in time_slots %}
+              <label class="time-slot-label cursor-pointer">
+                <input type="radio" name="time_slot" value="{{ slot }}" required class="sr-only peer" />
+                <div class="text-center py-2.5 px-1 text-xs font-sans font-medium border border-ash/40 rounded-xl text-ash peer-checked:border-gold peer-checked:text-gold peer-checked:bg-gold/10 hover:border-gold/40 hover:text-cream transition-all duration-150">
+                  {{ slot }}
+                </div>
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="pt-4">
+            <button type="submit"
+                    class="w-full bg-gold text-ink font-sans font-bold py-4 rounded-xl hover:bg-goldt transition-all duration-200 hover:shadow-gold text-base flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              Confirm Booking
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Barber Summary Card -->
+      <div class="lg:col-span-2">
+        <div class="bg-charcoal border border-ash/40 rounded-2xl overflow-hidden sticky top-24">
+          <!-- Image -->
+          <div class="h-52 overflow-hidden relative">
+            <img src="{{ barber['image_url'] }}"
+                 alt="{{ barber['name'] }}"
+                 class="w-full h-full object-cover"
+                 onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent"></div>
+          </div>
+          <!-- Details -->
+          <div class="p-6">
+            <h3 class="font-display text-xl font-bold text-cream mb-1">{{ barber['name'] }}</h3>
+            <p class="text-gold font-sans text-sm font-semibold mb-4">{{ barber['price'] }} / Session</p>
+
+            <div class="space-y-2 text-sm font-sans text-ash/80">
+              <div class="flex items-center gap-2">
+                <span class="text-gold/60">✓</span>
+                <span>Professional certified barber</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-gold/60">✓</span>
+                <span>Sanitized tools every session</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-gold/60">✓</span>
+                <span>Free cancellation (2hrs notice)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-gold/60">✓</span>
+                <span>No prepayment required</span>
+              </div>
+            </div>
+
+            <div class="border-t border-ash/30 mt-4 pt-4">
+              <p class="text-ash/60 text-xs font-sans text-center">
+                You'll receive a confirmation via phone
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}
